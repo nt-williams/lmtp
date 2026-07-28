@@ -36,6 +36,22 @@ theta_ltmle <- function(task, estimates, propensity_scores, levels, trt_balance,
   })
   names(ifes) <- levels
 
+  for (time in seq_len(length(task$vars$A))) {
+    trt_balance[[time]]$time <- time
+  }
+
+  trt_balance <- lapply(trt_balance, data.table::as.data.table, keep.rownames = TRUE)
+  trt_balance <- data.table::rbindlist(trt_balance)
+
+  if (!is.null(cens_balance)) {
+    for (time in seq_len(task$time_horizon)) {
+      cens_balance[[time]]$time <- time
+    }
+
+    cens_balance <- lapply(cens_balance, data.table::as.data.table, keep.rownames = TRUE)
+    cens_balance <- data.table::rbindlist(cens_balance)
+  }
+
   out <- list(
     estimator = "TMLE",
     estimates = ifes,
@@ -43,8 +59,8 @@ theta_ltmle <- function(task, estimates, propensity_scores, levels, trt_balance,
     propensity_scores = propensity_scores$propensity_score,
     prob_observed = propensity_scores$prob_observed,
     balance = list(
-      treatment = setNames(trt_balance, paste0("time ", seq_len(length(task$vars$A)))),
-      censoring = if (!is.null(cens_balance)) setNames(cens_balance, paste0("time ", seq_len(task$time_horizon))) else NULL
+      treatment = trt_balance,
+      censoring = cens_balance
     ),
     fits_outcome = lapply(estimates, function(x) x$learner_outcome_summary),
     fits_treatment = propensity_scores$learner_treatment_summary,

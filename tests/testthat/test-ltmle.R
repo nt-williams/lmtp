@@ -19,7 +19,7 @@ A <- apply(p, 1, function(pr) sample(c("0", "1", "2"), 1, prob = pr))
 Y <- ifelse(A == "0", Y.0, ifelse(A == "1", Y.1, Y.2))
 tmp <- data.frame(W, A, Y)
 
-tmle_cat <- sw(ltmle(tmp, "A", "Y", baseline = "W", folds = 1))
+tmle_cat <- sw(ltmle(tmp, "A", "Y", baseline = "W", folds = 5, learners_trt = c("SL.glm", "SL.mean")))
 
 test_that("ltmle categorical treatment fidelity", {
   expect_equal(truth0, as.vector(tmle_cat$estimates$`0`@x), tolerance = 0.01)
