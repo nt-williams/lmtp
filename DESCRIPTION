@@ -20,7 +20,10 @@ Authors@R:
       person(given = "Molly", 
              family = "Davies", 
              role = c("ctb"), 
-             email = "mollydavies@pinterest.com"))
+             email = "mollydavies@pinterest.com"),
+      person(given = "Chen-Yang",
+             family = "Su",
+             role = "ctb"))
 Description: Non-parametric estimators for casual effects based on longitudinal modified treatment 
   policies as described in Diaz, Williams, Hoffman, and Schenck <doi:10.1080/01621459.2021.1955691>, traditional point treatment, 
   and traditional longitudinal effects. Continuous, binary, categorical treatments, and multivariate treatments are allowed as well are 
