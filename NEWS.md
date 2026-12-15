@@ -7,10 +7,12 @@
 - Fixes bug where clustered cross-fitting folds are silently disabled and the package returns row-level V-fold CV instead (see issue \#188).
 - TMLE fluctutation step was using training data and not validation data resulting in EIF not being mean zero.
 - `fits_r`/`fits_m` changed to `fits_treatment`/`fits_outcome`.
+- Falls back to the discrete Super Learner (the learner with the lowest cross-validated risk) with a warning when NNLS assigns every learner weight 0; previously prediction failed with "incorrect number of dimensions" (see issue \#193).
 
 ### General
 
 - Removed the `lmtp_control()` option `return_full_fits`. A summary `data.table` is now always returned.
+- The check of whether each observation followed the intervention (used when `mtp = FALSE`) is now vectorised instead of calling `all.equal()` once per observation, which substantially reduces computation time for large data. Results are unchanged.
 
 # lmtp 1.5.4
 
