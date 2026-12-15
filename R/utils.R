@@ -64,6 +64,11 @@ followed_rule <- function(natural, shifted, A, mtp) {
 #   NA equals NA, and NA never equals a value.
 # Other types fall back to the element-wise all.equal().
 equal_elementwise <- function(x, y, tolerance = sqrt(.Machine$double.eps)) {
+  if (length(x) != length(y)) {
+    stop("`x` and `y` must have the same length (got ", length(x),
+         " and ", length(y), ").", call. = FALSE)
+  }
+  
   if (is.numeric(x) && is.numeric(y)) {
     scale <- ifelse(is.finite(x) & abs(x) > tolerance, abs(x), 1)
     eq <- (x == y) | (abs(x - y) / scale <= tolerance)
