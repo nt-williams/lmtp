@@ -23,7 +23,7 @@ Authors@R:
              email = "mollydavies@pinterest.com"),
       person(given = "Chen-Yang",
              family = "Su",
-             role = "ctb")
+             role = "ctb"),
       person(given = "Peter",
              family = "Bruun-Rasmussen",
              role = c("ctb"),
