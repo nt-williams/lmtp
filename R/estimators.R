@@ -77,7 +77,7 @@
 #' @return A list of class \code{lmtp} containing the following components:
 #'
 #' \item{estimator}{The estimator used, in this case "TMLE".}
-#' \item{estimates}{The estimated population LMTP effect as an \code{ife} object.}
+#' \item{estimate}{The estimated population LMTP effect as an \code{ife} object.}
 #' \item{shift}{The shift function specifying the treatment policy of interest.}
 #' \item{outcome_reg}{An n x Tau + 1 matrix of outcome regression predictions.
 #'  The mean of the first column is used for calculating theta.}
@@ -222,7 +222,7 @@ lmtp_tmle <- function(data, trt, outcome, baseline = NULL, time_vary = NULL,
 #' @return A list of class \code{lmtp} containing the following components:
 #'
 #' \item{estimator}{The estimator used, in this case "SDR".}
-#' \item{estimates}{The estimated population LMTP effect as an \code{ife} object.}
+#' \item{estimate}{The estimated population LMTP effect as an \code{ife} object.}
 #' \item{shift}{The shift function specifying the treatment policy of interest.}
 #' \item{outcome_reg}{An n x Tau + 1 matrix of outcome regression predictions.
 #'  The mean of the first column is used for calculating theta.}
